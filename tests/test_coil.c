@@ -32,5 +32,21 @@ int main(void) {
     g.stars[0]=(Point){10,5};
     move_coil(&g,0);
     assert(g.phase==LOST);
+    // Replay a complete game without moving any stars by hand.
+    const char *route =
+        "SRSRLSSRLLSSRRLSLSLSSLRRLRLSSSSSRSRSRSSSRLRSRSSRSSSRLRR"
+        "SSLSLSLRLSSRRSLSRLSRSRSSRSSLSLRSLSLSSSSSSLRSLSRSRSRS";
+    start(&g,true,1);
+    for (int i=0; route[i]; ++i) {
+        assert(g.phase==RUN);
+        move_coil(&g,(route[i]=='R')-(route[i]=='L'));
+        for (int j=0; j<g.size; ++j) {
+            assert(g.body[j].x>=0 && g.body[j].x<W);
+            assert(g.body[j].y>=0 && g.body[j].y<H);
+            for (int k=0; k<j; ++k)
+                assert(g.body[j].x!=g.body[k].x || g.body[j].y!=g.body[k].y);
+        }
+    }
+    assert(g.phase==WIN && g.caught==10 && g.score==1210);
     puts("Star Coil tests passed");
 }
