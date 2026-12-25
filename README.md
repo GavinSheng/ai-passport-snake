@@ -2,7 +2,7 @@
 
 # Star Coil
 
-A three-button snake game for FoloToy AI Passport. Steer **around** a star, then bite your own trail to close the loop. Gather ten stars to light up the sky. Everything runs offline.
+A three-button snake game for FoloToy AI Passport. Collect ten stars to win. Grab a star directly in Relax or close a loop around several for a bigger score. Play offline.
 
 | Menu | Opening | First loop | Pause |
 | --- | --- | --- | --- |
@@ -12,10 +12,11 @@ The screenshots use the game's LVGL renderer on a desktop. The [illustrated cove
 
 ## Play
 
-- On the menu, hold OK to switch language. Up or Down selects Step Mode or Arcade. Press OK to start.
-- Up turns left and Down turns right **relative to the head**. In Step Mode each turn also advances one tile. Tap OK to go straight. For the first star, tap Down once, then OK four times, one tap per step.
-- Arcade moves automatically and speeds up with each star. Tap OK to pause or resume. Hold OK to return to the menu. After a win or loss tap OK to retry.
-- A loop with 1, 2 or 3 stars earns 100, 400 or 900 points. The closed loop becomes your new body. Eat apples for extra length. Touching a star, hitting a wall or closing an empty loop ends the run. Each mode has its own local high score.
+- Press OK to start in Relax, or use Up and Down to select a challenge. Hold OK on the menu to change language.
+- Up turns left and Down turns right relative to the snake's head. Eat apples to grow. One star in a loop earns 100 points, two earn 400. Each mode saves its own best score.
+- **Relax** moves slowly. Cross an edge to reappear on the opposite side. Touch a star for 30 points. Empty loops shorten the snake. Only red X marks cost a life. You start with three lives. After a hit, press OK to continue if you have lives left.
+- **Step** and **Arcade** require loops. Hitting a wall, touching a star or closing an empty loop ends the run. Step advances one tile per tap. Turn with Up or Down or go straight with OK. Try Down once and OK four times for the first loop.
+- In Relax or Arcade, press OK to pause or resume. Hold OK to return to the menu. Press OK after a round to retry.
 
 ## Build
 

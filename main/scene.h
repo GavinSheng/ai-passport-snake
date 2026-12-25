@@ -3,7 +3,8 @@
 #include "coil.h"
 typedef struct {
     Coil game;
-    int best[2];
+    int best[MODES];
+    int battery;
     bool english;
 } Scene;
 void paint(lv_event_t *e);

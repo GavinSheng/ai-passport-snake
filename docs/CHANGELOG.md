@@ -12,6 +12,16 @@
 
 ## Unreleased
 
+## v1.0.0-star-coil - 2026-12-25
+
+- Added Relax mode as the default mode with edge wrapping, direct star pickups (+30), three lives, red X hazards with pause-on-hit resume, and non-fatal empty loops that shorten the snake.
+- Retained Step and Arcade challenge modes with distinct crash reasons (wall, star, empty loop), separate per-mode high scores in NVS, and persisted bilingual language selection.
+- Improved three-button controls with physical release events (`BSP_BTN_RELEASE`), queued turns, auto-advance freeze while OK is held, and stranded-press recovery.
+- Added a top-right CW2017 battery indicator (gracefully hidden when unavailable), distinct click-free multi-note sound effects with 30 s codec auto-sleep, and idle power management (60 s auto-pause, 30 s backlight dim, 90 s screen off with wake-press consumption).
+- Optimized offline build and runtime: disabled unused Bluetooth LE, enabled `CONFIG_I2S_ISR_IRAM_SAFE=y`, added banded clip culling in `scene.c`, guarded unspawned coordinates and max-length loop growth in `coil.c`, and fixed macOS compatibility in `tools/validate.sh` and `tools/install-actionlint.sh`.
+
+## Upstream baseline
+
 - Added the supplied 80-byte CW2017 profile for the specified 520 mAh cell, including content/update-flag checks, verified writes, the required restart sequence, and bounded SOC-readiness polling.
 
 - Expanded the environment bootstrap document: added Espressif's Git service mirror (`git.espressif.com.cn`) as the preferred mainland-China route for ESP-IDF v5.5.3 and its submodules, documented submodule long-wait/timeout handling, in-place repair, and the pinned-commit shallow fetch for large submodules such as `esp32-wifi-lib`, warned about stale per-repository Jihulab `insteadOf` residue, and added the official offline release archive as a last-resort fallback (learned from `esp-mosaico/esp-mosaico-vibe`).
